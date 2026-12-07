@@ -9,3 +9,4 @@ export {
   type ThemeProviderProps,
 } from './theme/ThemeProvider'
 export { getThemeInitScript } from './theme/themeInitScript'
+export { PALETTES, DEFAULT_PALETTE, isPalette, type Palette } from './theme/palettes'

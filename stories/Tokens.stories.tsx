@@ -11,6 +11,14 @@ const PAIRS: Array<[string, string]> = [
   ['muted', 'muted-foreground'],
   ['accent', 'accent-foreground'],
   ['destructive', 'destructive-foreground'],
+  ['success', 'success-foreground'],
+  ['warning', 'warning-foreground'],
+]
+
+const SCALES: Array<[string, number]> = [
+  ['chart', 8],
+  ['seq', 7],
+  ['div', 7],
 ]
 
 function Swatches() {
@@ -34,6 +42,24 @@ function Swatches() {
         />
         <span className="rounded-md px-3 py-2 ring-2 ring-ring">Focus ring</span>
       </div>
+      {SCALES.map(([name, count]) => (
+        <div
+          key={name}
+          className="col-span-2 rounded-md border border-border bg-card p-3 text-sm text-card-foreground sm:col-span-4"
+        >
+          <span className="font-medium">{name}</span>
+          <div className="mt-2 flex gap-0.5">
+            {Array.from({ length: count }, (_, i) => (
+              <div
+                key={i}
+                className="h-10 flex-1 rounded-sm"
+                style={{ backgroundColor: `var(--color-${name}-${i + 1})` }}
+                title={`${name}-${i + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
