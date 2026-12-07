@@ -1,0 +1,108 @@
+{
+  "color": {
+    "success": {
+      "$type": "color",
+      "$value": "hsl(142 60% 55%)"
+    },
+    "success-foreground": {
+      "$type": "color",
+      "$value": "hsl(222 47% 11%)"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "hsl(43 96% 56%)"
+    },
+    "warning-foreground": {
+      "$type": "color",
+      "$value": "hsl(222 47% 11%)"
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "hsl(211.3 83.8% 56.5%)"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "hsl(20.3 80.2% 52.4%)"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "hsl(168.6 100% 32.9%)"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "hsl(40.1 95.3% 42.2%)"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "hsl(335 72% 59.4%)"
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "hsl(129.3 89% 35.7%)"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "hsl(249.8 76.5% 73.3%)"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "hsl(359.6 77.4% 65.3%)"
+    },
+    "seq-1": {
+      "$type": "color",
+      "$value": "hsl(213 80% 17%)"
+    },
+    "seq-2": {
+      "$type": "color",
+      "$value": "hsl(213 80% 25%)"
+    },
+    "seq-3": {
+      "$type": "color",
+      "$value": "hsl(213 80% 34%)"
+    },
+    "seq-4": {
+      "$type": "color",
+      "$value": "hsl(213 80% 43%)"
+    },
+    "seq-5": {
+      "$type": "color",
+      "$value": "hsl(213 80% 54%)"
+    },
+    "seq-6": {
+      "$type": "color",
+      "$value": "hsl(213 80% 66%)"
+    },
+    "seq-7": {
+      "$type": "color",
+      "$value": "hsl(213 80% 79%)"
+    },
+    "div-1": {
+      "$type": "color",
+      "$value": "hsl(211.4 82.2% 73.5%)"
+    },
+    "div-2": {
+      "$type": "color",
+      "$value": "hsl(211.3 83.8% 56.5%)"
+    },
+    "div-3": {
+      "$type": "color",
+      "$value": "hsl(213.1 68.2% 33.3%)"
+    },
+    "div-4": {
+      "$type": "color",
+      "$value": "hsl(0 0% 22%)"
+    },
+    "div-5": {
+      "$type": "color",
+      "$value": "hsl(359.3 46% 37.1%)"
+    },
+    "div-6": {
+      "$type": "color",
+      "$value": "hsl(359.6 69.6% 60%)"
+    },
+    "div-7": {
+      "$type": "color",
+      "$value": "hsl(0 79.2% 79.2%)"
+    }
+  }
+}

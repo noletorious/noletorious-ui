@@ -2,25 +2,59 @@
 //
 //   npm run tokens:build
 //
-// Two passes: core + light, core + dark. Only semantic `color.*` tokens are emitted.
-// Light goes in `@theme static` (Tailwind v4 defaults), dark overrides under `.dark`.
-// Values stay as raw hsl() strings: scripts/contrast.mjs parses that format.
-import { writeFileSync } from 'node:fs'
+// Only semantic `color.*` tokens are emitted. Order matters in the output:
+//   1. `@theme static`                  light defaults (tokens/light.json + tokens/data/light.json)
+//   2. `.dark`                          dark defaults
+//   3. `[data-palette="x"]`             palette x, light
+//   4. `[data-palette="x"].dark`        palette x, dark
+// A palette lists only what it changes. Light and dark of one palette must list the same
+// names, otherwise a light value would leak into dark mode.
+// Values stay as raw hsl() strings: the check scripts parse that format.
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import StyleDictionary from 'style-dictionary'
 
 const OUT = 'src/styles/tokens.css'
 
-async function declarations(theme) {
+async function colors(files) {
   const sd = new StyleDictionary({
-    source: ['tokens/core.json', `tokens/${theme}.json`],
+    source: ['tokens/core.json', ...files],
     log: { verbosity: 'silent' },
     platforms: { css: { transforms: ['name/kebab'] } },
   })
   const dictionary = await sd.getPlatformTokens('css')
-  return dictionary.allTokens
-    .filter((token) => token.path[0] === 'color')
-    .map((token) => `  --${token.name}: ${token.$value ?? token.value};`)
-    .join('\n')
+  return dictionary.allTokens.filter((token) => token.path[0] === 'color')
+}
+
+const declarations = (tokens) =>
+  tokens.map((token) => `  --${token.name}: ${token.$value ?? token.value};`).join('\n')
+
+const base = async (mode) =>
+  declarations(await colors([`tokens/${mode}.json`, `tokens/data/${mode}.json`]))
+
+const palettes = readdirSync('tokens/palettes', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort()
+
+// The registry in code and the token folders must match. `slate` is the default (no folder).
+const registry = [...readFileSync('src/theme/palettes.ts', 'utf8').matchAll(/\{ id: '([a-z-]+)'/g)]
+  .map((match) => match[1])
+  .filter((id) => id !== 'slate')
+  .sort()
+if (registry.join() !== palettes.join()) {
+  throw new Error(`palettes.ts lists [${registry}] but tokens/palettes has [${palettes}]`)
+}
+
+const blocks = []
+for (const palette of palettes) {
+  const light = await colors([`tokens/palettes/${palette}/light.json`])
+  const dark = await colors([`tokens/palettes/${palette}/dark.json`])
+  const names = (tokens) => tokens.map((token) => token.name).sort().join()
+  if (names(light) !== names(dark)) {
+    throw new Error(`Palette "${palette}": light and dark must define the same token names`)
+  }
+  blocks.push(`[data-palette="${palette}"] {\n${declarations(light)}\n}`)
+  blocks.push(`[data-palette="${palette}"].dark {\n${declarations(dark)}\n}`)
 }
 
 const css = `/*
@@ -29,12 +63,14 @@ const css = `/*
  */
 
 @theme static {
-${await declarations('light')}
+${await base('light')}
 }
 
 .dark {
-${await declarations('dark')}
+${await base('dark')}
 }
+
+${blocks.join('\n\n')}
 `
 
 writeFileSync(OUT, css)

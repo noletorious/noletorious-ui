@@ -1,0 +1,140 @@
+{
+  "color": {
+    "background": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0%)"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)"
+    },
+    "card-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0%)"
+    },
+    "popover": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)"
+    },
+    "popover-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0%)"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "hsl(0 0% 92%)"
+    },
+    "secondary-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0%)"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "hsl(0 0% 94%)"
+    },
+    "muted-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 22%)"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "hsl(0 0% 28%)"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "hsl(0 0% 20%)"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "hsl(224 100% 32%)"
+    },
+    "primary-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "hsl(224 100% 32%)"
+    },
+    "accent-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)"
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "hsl(224 100% 32%)"
+    },
+    "destructive": {
+      "$type": "color",
+      "$value": "hsl(0 80% 38%)"
+    },
+    "destructive-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)"
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "hsl(212.5 80.3% 43.7%)"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "hsl(22.2 88.5% 40.8%)"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "hsl(168.2 100% 24.9%)"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "hsl(41.1 100% 28%)"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "hsl(331.7 51% 51.2%)"
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "hsl(129.4 100% 18.8%)"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "hsl(252.6 57.8% 43.7%)"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "hsl(355.9 69.7% 41.4%)"
+    },
+    "seq-1": {
+      "$type": "color",
+      "$value": "hsl(224 90% 92%)"
+    },
+    "seq-2": {
+      "$type": "color",
+      "$value": "hsl(224 90% 83%)"
+    },
+    "seq-3": {
+      "$type": "color",
+      "$value": "hsl(224 90% 73%)"
+    },
+    "seq-4": {
+      "$type": "color",
+      "$value": "hsl(224 90% 62%)"
+    },
+    "seq-5": {
+      "$type": "color",
+      "$value": "hsl(224 90% 51%)"
+    },
+    "seq-6": {
+      "$type": "color",
+      "$value": "hsl(224 90% 41%)"
+    },
+    "seq-7": {
+      "$type": "color",
+      "$value": "hsl(224 90% 30%)"
+    }
+  }
+}
