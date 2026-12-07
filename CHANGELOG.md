@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.2.0] - 2026-12-06
+
+All additive. With no palette chosen, apps look as they did in 0.1.0.
+
+### Added
+- Color palettes, independent of light and dark: Slate (default), Ocean, Forest, Ember, Violet, High contrast.
+- `ThemeProvider`: `defaultPalette` prop. `useTheme`: `palette`, `setPalette`. Exports `PALETTES`, `DEFAULT_PALETTE`, `isPalette`, `Palette`.
+- `getThemeInitScript` applies the saved palette before first paint and takes an optional default palette.
+- Tokens: `success`, `warning` (with foregrounds), `chart-1` to `chart-8`, `seq-1` to `seq-7`, `div-1` to `div-7`.
+- `npm run chart-colors`: color-blind and normal-vision separation of series colors, and scale ordering, in every palette and mode. Part of `tokens:check`.
+- Storybook palette switcher; chart and scale swatches.
+- Colors are generated from DTCG JSON (`npm run tokens:build`), with a CI check and a Figma drift check.
+
+### Changed
+- `npm run contrast` covers every palette and mode, plus the new status colors.
+
+### Upgrade notes
+- If you add a mock of `useTheme`'s return value, it now needs `palette` and `setPalette`.
+- A named palette overrides an app's `brand.css` accent. The default palette keeps it.
+
 ## [0.1.0] - 2026-10-31
 
 First version as a consumable library. Replaces the Next 12 scaffold.

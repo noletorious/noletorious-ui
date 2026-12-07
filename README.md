@@ -4,7 +4,7 @@ Shared design system for the single-purpose apps: design tokens, a theme provide
 
 ## What is in it
 
-- **Tokens** (`@noletorious/ui/styles.css`): light and dark color variables, base styles. One file, one source of truth.
+- **Tokens** (`@noletorious/ui/styles.css`): color variables for six palettes in light and dark, chart color scales, base styles. One file, one source of truth.
 - **Theme**: `ThemeProvider`, `useTheme`, and `getThemeInitScript` (no light/dark flash on load).
 - **Components**: `Button`. More are extracted from the apps over time.
 - **Utility**: `cn` (clsx plus tailwind-merge).
@@ -16,7 +16,7 @@ The library makes no network requests: no web fonts, no analytics, no remote ima
 Install by exact tag. Never track `main`.
 
 ```bash
-npm install github:noletorious/noletorious-ui#v0.1.0
+npm install github:noletorious/noletorious-ui#v0.2.0
 ```
 
 The package is built on install (`prepare` script), so the first install takes a few seconds longer.
@@ -61,9 +61,27 @@ No-flash script, inline in `index.html` `<head>`. Use the same storage key as `T
 
 `getThemeInitScript(storageKey)` returns the same code as a string, for a Vite `transformIndexHtml` hook or a server-rendered page.
 
+## Palettes
+
+A palette changes neutrals, accent and chart colors. It is separate from light and dark.
+
+```tsx
+const { palette, setPalette } = useTheme()
+
+PALETTES.map(({ id, label }) => (
+  <button key={id} onClick={() => setPalette(id)} aria-pressed={palette === id}>{label}</button>
+))
+```
+
+Set a default with `<ThemeProvider defaultPalette="ocean">` and pass the same id to `getThemeInitScript(storageKey, 'ocean')`. The choice is stored under `${storageKey}-palette`. An inline script that only handles `dark` needs replacing with the output of `getThemeInitScript`, or a saved palette flashes in after load.
+
+Chart colors are tokens: `chart-1` to `chart-8` (use in order, do not cycle), `seq-1` to `seq-7` (magnitude), `div-1` to `div-7` (two directions around a midpoint). Canvas charts read them with `getComputedStyle`; a `useEffect` keyed on `palette` and `resolvedTheme` sees the new values. In some palettes a few light-mode series colors are below 3:1 on a card, so give charts direct labels or a table. Scatter plots and maps should use at most three series colors.
+
+To add a palette: add `tokens/palettes/<id>/light.json` and `dark.json` (same token names in both), add it to `src/theme/palettes.ts`, then run `npm run tokens:build`, `npm run contrast` and `npm run chart-colors`.
+
 ## App accent (`brand.css`)
 
-Apps share the neutrals, radius, type, and component shapes. Each app sets its own accent. Define every token twice, once for light and once for dark, and import the file after the library styles:
+Apps share the neutrals, radius, type, and component shapes. Each app sets its own accent for the default palette (a named palette brings its own). Define every token twice, once for light and once for dark, and import the file after the library styles:
 
 ```css
 /* src/brand.css */
@@ -95,9 +113,10 @@ Do not add new token names in an app. If an app needs a new semantic color, add 
 
 ```bash
 npm install
-npm run storybook      # http://localhost:6006, light/dark switch in the toolbar
+npm run storybook      # http://localhost:6006, light/dark and palette switches in the toolbar
 npm run type-check
-npm run contrast       # WCAG check of the token pairs, both themes
+npm run contrast       # WCAG check of the token pairs, every palette and mode
+npm run chart-colors   # chart color separation and scale order
 npm run build          # dist/ (also runs on install via "prepare")
 ```
 
